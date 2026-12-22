@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);let projects=[];
-$('lyrics').addEventListener('input',()=>{$('wordCount').textContent=$('lyrics').value.trim().split(/\\s+/).filter(Boolean).length+' words'});
+$('lyrics').addEventListener('input',()=>{$('wordCount').textContent=$('lyrics').value.trim().split(/\s+/).filter(Boolean).length+' words'});
 $('tempo').addEventListener('input',()=>{$('tempoValue').textContent=$('tempo').value+' BPM'});
 $('voiceFile').addEventListener('change',e=>{$('fileName').textContent=e.target.files[0]?.name||'No file selected'});
 async function status(){try{const s=await fetch('/api/status').then(r=>r.json());$('engineStatus').textContent=s.message||s.engine;$('engineBadge').textContent=s.generation==='connected'?'CONNECTED':s.generation==='not_configured'?'API KEY NEEDED':'UNREACHABLE'}catch{$('engineStatus').textContent='Backend unavailable'}}status();
