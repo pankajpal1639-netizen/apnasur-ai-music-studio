@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ApnaSur AI Music Studio</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main class="wrap">
+<header><div class="brand">♫ APNASUR <span>AI MUSIC STUDIO</span></div><div class="pill" id="engineBadge">CHECKING CLOUD API</div></header>
+<section class="hero"><p class="eyebrow">YOUR WORDS. YOUR SOUND.</p><h1>Make your next <em>original song.</em></h1><p>Write lyrics, choose a musical direction, and generate a vocal song using ACE Music Cloud API.</p></section>
+<div class="notice"><b>Cloud engine status:</b> <span id="engineStatus">Checking…</span><p>Important: the cloud API creates AI vocals from lyrics and style prompts. It does not clone your uploaded voice. Your recording is optional and is not sent to the provider.</p></div>
+<section class="layout"><div class="panel"><label for="lyrics">YOUR LYRICS</label><textarea id="lyrics" maxlength="5000" placeholder="[Verse]\nApni kahani likho...\n\n[Chorus]\nApna sur, apni awaaz..."></textarea><div class="muted" id="wordCount">0 words</div>
+<label class="upload">Optional voice reference (saved with project only)<input id="voiceFile" type="file" accept="audio/*"></label><div id="fileName" class="muted">No file selected</div>
+<label for="direction">Extra direction</label><textarea id="direction" class="short" placeholder="Warm piano intro, cinematic strings, catchy chorus..."></textarea></div>
+<div class="panel"><label for="genre">GENRE</label><select id="genre"><option>Bollywood</option><option>Pop</option><option>Lo-fi</option><option>Hip-hop</option><option>Rock</option><option>EDM</option><option>Acoustic</option><option>Classical</option></select>
+<label for="language">LYRICS LANGUAGE</label><select id="language"><option>Hindi</option><option>Hinglish</option><option>English</option><option>Punjabi</option><option>Urdu</option></select>
+<label for="mood">MOOD</label><select id="mood"><option>Emotional</option><option>Romantic</option><option>Energetic</option><option>Sad</option><option>Motivational</option><option>Chill</option><option>Dark</option><option>Devotional</option></select>
+<label for="tempo">TEMPO <b id="tempoValue">100 BPM</b></label><input id="tempo" type="range" min="60" max="180" value="100">
+<label for="delivery">VOCAL DELIVERY</label><select id="delivery"><option>Natural / expressive</option><option>Soft and intimate</option><option>Powerful</option><option>Melodic rap</option></select>
+<button class="primary" id="createBtn">Generate my AI song →</button><p id="result" class="muted">Add your lyrics to begin. API generation may incur charges.</p><audio id="generatedAudio" controls hidden></audio></div></section>
+<section class="panel"><h2>Project library</h2><div id="projectList" class="muted">Your saved projects will appear here.</div></section><footer>ApnaSur AI · Keep your API key private · Review provider pricing before generating.</footer>
+</main><script src="/static/app.js"></script></body></html>
