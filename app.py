@@ -36,7 +36,7 @@ async def status():
         return {"generation": "not_configured", "engine": "ACE Music Cloud API", "message": "API key not configured"}
     try:
         async with httpx.AsyncClient(timeout=15) as client:
-            r = await client.get(ACE + "/v1/models", headers=auth_headers())
+            r = await client.get(ACE + "/v1/tasks?limit=1", headers=auth_headers())
         if r.is_success:
             return {"generation": "connected", "engine": "ACE Music Cloud API"}
         return {"generation": "unreachable", "engine": "ACE Music Cloud API", "message": api_error(r)}
@@ -85,7 +85,7 @@ async def generate(pid: str):
     body = {
         "capability": "song_generate",
         "params": {
-            "model": os.getenv("ACE_MUSIC_MODEL", "acemusic1.1-preview"),
+            "model": os.getenv("ACE_MUSIC_MODEL", "acemusic1.0"),
             "caption": caption,
             "lyrics": m["lyrics"],
             "formats": ["mp3"]
@@ -146,7 +146,7 @@ async def generation(task: str):
         (DATA / (task + ".mp3")).write_bytes(audio_response.content)
     except httpx.HTTPError as exc:
         raise HTTPException(502, f"Audio download failed: {exc}")
-    return {"status": "completed", "audio_url": "/api/audio/" + task}
+    return {"status": "completed", "audio_url": "/api/audio/" + task, "price_usd": data.get("price_usd")}
 
 @app.get("/api/audio/{task}")
 def audio(task: str):
